@@ -1,0 +1,42 @@
+#Logic Pro 2 Sound Check Patcher
+#December 29, 2026
+#
+#Script written by ChatGPT
+#Sound selection RAM addresses found by Pomme Factory (@Gogorf on GitHub)
+#
+#Place the two ROM files in the same directory as the script, named
+#lp2-1 and lp2-2. If the hash is correct, it will apply the patch.
+#
+#
+#
+#I am not well versed in 68000 ASM enough to read it, so feeding my theory
+#of the problem and the exact RAM addresses I found using MAME's built in
+#cheat engine, I was able to confirm with ChatGPT the issue and a fix
+#was provided.
+#
+#
+#In the Sound Check screen, when the joystick is pressed left or right,
+#the game wants to compare itself to a minimum or maximum value, but an
+#oversight puts the default values back into the CPU registers before the
+#comparison is made therefore making the selection stuck on that one value.
+#
+#This patch fixes this, and changes the minimum and maximum values for
+#both the Sound Effects and BGM to a range between $00 and $FF.
+#
+#Once patched, a new directory called logicpro2_soundpatched will be created.
+#Place the new files in the .zip of the MAME ROM. It will work in any version
+#of MAME. For modern versions you will have to launch the game from the
+#terminal, like so:
+#  mame logicpr2.zip
+#This will override the checksum mismatch preventing the game from booting.
+#
+#Hopefully this will work with the new FPGA core being developed by
+#@kyledlester. I am not an electronics person but it should be possible
+#to write the ROMs to an actual EPROM and insert it onto a real PCB.
+#
+#Anyways, as a long time hater of AI, I'm really appreciative that as
+#a tool it helped make something I've been wanting for years, and I'm
+#sure there's some other fans of the game out there too that have been
+#wishing for this as well. I guess this AI thing can be good afterall...
+#
+#Enjoy! And Merry Christmas!
